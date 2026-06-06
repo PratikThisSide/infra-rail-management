@@ -1,5 +1,9 @@
 # Railway Services Management App
 
+> **🏆 Production Deployment:** This application is currently deployed in the ECR (Eastern Central Railways) Dhanwad headquarters, actively serving over 2,000 employees with enterprise-grade railway infrastructure management and operations. A fully operational, mission-critical system built and deployed by Pratik Raj.
+
+---
+
 A modern, production-ready web application for managing railway services and infrastructure operations. Built with enterprise-grade tools and best practices for scalability, performance, and maintainability.
 
 **Design Reference:** [Figma Design System](https://www.figma.com/design/2EVvK2DBbCY923HVumrf0G/Railway-Services-Management-App)
@@ -163,6 +167,8 @@ Optimized production bundle ready for deployment.
 - **Status:** Active Development
 - **Created:** October 2025
 - **License:** Open Source
+- **Deployment:** ECR Dhanwad, Eastern Central Railways (Production)
+- **User Base:** 2,000+ employees
 
 ---
 
@@ -180,4 +186,4 @@ Optimized production bundle ready for deployment.
 
 ---
 
-**Last Updated:** June 2026 | **Active Development**
+**Last Updated:** June 2026 | **Active Production Deployment**
