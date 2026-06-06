@@ -1,6 +1,6 @@
 # Railway Services Management App
 
-> **🏆 Production Deployment:** This application is currently deployed in the ECR (Eastern Central Railways) Dhanwad headquarters, actively serving over 2,000 employees with enterprise-grade railway infrastructure management and operations. A fully operational, mission-critical system built and deployed by Pratik Raj.
+> **🏆 Production Deployment:** This application is currently deployed in the ECR (Eastern Central Railways) Dhanbad headquarters, actively serving over 2,000 employees with enterprise-grade railway infrastructure management and operations. A fully operational, mission-critical system built and deployed by Pratik Raj.
 
 ---
 
