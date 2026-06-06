@@ -1,10 +1,10 @@
-# Railway Services Management App
+# Railway Infrastructure Maintenance Management System
 
-> **🏆 Production Deployment:** This application is currently deployed in the ECR (Eastern Central Railways) Dhanbad headquarters, actively serving over 2,000 employees with enterprise-grade railway infrastructure management and operations. A fully operational, mission-critical system built and deployed by Pratik Raj.
+> **🏆 Production Deployment:** This application is currently deployed in the ECR (Eastern Central Railways) Dhanbad headquarters, actively serving over 2,000 employees with enterprise-grade service management and maintenance tracking.
 
 ---
 
-A modern, production-ready web application for managing railway services and infrastructure operations. Built with enterprise-grade tools and best practices for scalability, performance, and maintainability.
+A modern, production-ready web application for managing railway infrastructure maintenance operations, service appointments, and maintenance records. Built with enterprise-grade tools and best practices for scalability, performance, and maintainability.
 
 **Design Reference:** [Figma Design System](https://www.figma.com/design/2EVvK2DBbCY923HVumrf0G/Railway-Services-Management-App)
 
@@ -12,7 +12,15 @@ A modern, production-ready web application for managing railway services and inf
 
 ## 🎯 Project Overview
 
-A comprehensive Railway Services Management System designed to streamline operations, scheduling, and service management for railway networks. The application provides an intuitive, accessible interface for managing trains, routes, schedules, real-time updates, and passenger services at scale.
+A comprehensive Railway Infrastructure Maintenance Management System designed to streamline service appointments and maintenance record tracking for railway electronic applications and appliances. The application provides an intuitive, accessible interface for managing maintenance workflows across the railway network.
+
+**Key Features:**
+- 📋 **Service Appointment Management** - Schedule and track maintenance appointments
+- 🔧 **Maintenance Record Tracking** - Comprehensive logs of all maintenance activities
+- 📊 **Real-time Analytics** - Dashboard for maintenance metrics and analytics
+- 🎨 **Accessible UI** - WCAG compliant interface for all users
+
+**Note:** This system manages infrastructure maintenance and service appointments only. It does not handle train scheduling or route management.
 
 **Key Responsibilities:**
 - End-to-end frontend architecture and UI/UX implementation
@@ -58,6 +66,8 @@ A comprehensive Railway Services Management System designed to streamline operat
 
 ## ✨ Core Features
 
+- 📋 **Service Appointment Management** - Schedule, track, and manage maintenance appointments
+- 🔧 **Maintenance Record Tracking** - Detailed logs of maintenance history for all appliances
 - 📊 **Real-time Analytics** - Live data visualization and dashboards with Recharts
 - 🎨 **Accessible UI** - WCAG compliant, keyboard navigation, screen reader support
 - 🌓 **Theme Support** - Dark/light mode with persistent preferences
@@ -167,8 +177,9 @@ Optimized production bundle ready for deployment.
 - **Status:** Active Development
 - **Created:** October 2025
 - **License:** Open Source
-- **Deployment:** ECR Dhanwad, Eastern Central Railways (Production)
+- **Deployment:** ECR Dhanbad, Eastern Central Railways (Production)
 - **User Base:** 2,000+ employees
+- **Scope:** Railway Infrastructure Maintenance Management (Service Appointments & Maintenance Tracking)
 
 ---
 
