@@ -3,6 +3,7 @@ import { cors } from 'npm:hono/cors';
 import { logger } from 'npm:hono/logger';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { buildProfileMetadataPatch, buildSignupMetadata, getTrustedUserRole } from '../../../lib/auth-policy.mjs';
+import { buildServiceCreateData, buildServiceUpdatePatch } from '../../../lib/service-policy.mjs';
 
 const app = new Hono();
 
@@ -128,12 +129,15 @@ app.post('/make-server-092f7182/services', async (c) => {
       return c.json({ error: 'Unauthorized - invalid token' }, 401);
     }
 
-    const serviceData = await c.req.json();
+    const validation = buildServiceCreateData(await c.req.json());
+    if (validation.error) {
+      return c.json({ error: validation.error }, 400);
+    }
     const serviceId = `srv_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
     
     const service = {
       id: serviceId,
-      ...serviceData,
+      ...validation.data,
       createdBy: user.id,
       createdByName: user.user_metadata?.name || user.email,
       createdAt: new Date().toISOString(),
@@ -196,16 +200,20 @@ app.put('/make-server-092f7182/services/:id', async (c) => {
     }
 
     const existingService = kvData.value;
-    const userRole = getTrustedUserRole(user);
-
-    // Check permissions
-    if (userRole === 'employee' && existingService.createdBy !== user.id) {
-      return c.json({ error: 'Forbidden - you can only edit your own requests' }, 403);
+    const validation = buildServiceUpdatePatch(updates, user, existingService);
+    if (validation.error) {
+      return c.json({ error: validation.error }, validation.status || 400);
     }
 
+    const servicePatch = validation.data;
+    if (servicePatch.status === 'completed') {
+      servicePatch.completedAt = new Date().toISOString();
+    } else if (servicePatch.status === 'pending' || servicePatch.status === 'in-progress') {
+      servicePatch.completedAt = null;
+    }
     const updatedService = {
       ...existingService,
-      ...updates,
+      ...servicePatch,
       updatedAt: new Date().toISOString()
     };
 
