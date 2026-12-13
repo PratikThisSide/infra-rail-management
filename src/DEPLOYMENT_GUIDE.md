@@ -17,6 +17,13 @@ Before deploying, ensure you have:
 
 ## 🎯 Deployment Steps
 
+### Privileged account roles
+
+Public self-signup always creates an employee account. Admin and technician roles
+must be assigned through a trusted Supabase admin process in `app_metadata.role`;
+roles stored in user-editable `user_metadata` are not used for authorization. Before
+deploying this change, migrate any existing privileged accounts to `app_metadata`.
+
 ### Step 1: Export Your Project from Figma Make
 
 1. **Download Project Files**

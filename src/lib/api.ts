@@ -45,13 +45,12 @@ export async function signUp(
   email: string,
   password: string,
   name: string,
-  role: string,
   department?: string,
   phone?: string
 ): Promise<ApiResponse<{ user: User }>> {
   return fetchWithAuth('/auth/signup', {
     method: 'POST',
-    body: JSON.stringify({ email, password, name, role, department, phone }),
+    body: JSON.stringify({ email, password, name, department, phone }),
   });
 }
 

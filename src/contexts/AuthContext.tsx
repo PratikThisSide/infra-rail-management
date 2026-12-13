@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { createClient } from '@supabase/supabase-js';
 import { AuthContextType, User } from '../lib/types';
+import { getTrustedUserRole } from '../lib/auth-policy.mjs';
 import { projectId, publicAnonKey } from '../utils/supabase/info';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -25,7 +26,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           id: session.user.id,
           email: session.user.email!,
           name: session.user.user_metadata?.name || session.user.email!,
-          role: session.user.user_metadata?.role || 'employee',
+          role: getTrustedUserRole(session.user),
           department: session.user.user_metadata?.department,
           phone: session.user.user_metadata?.phone,
         };
@@ -51,7 +52,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           id: session.user.id,
           email: session.user.email!,
           name: session.user.user_metadata?.name || session.user.email!,
-          role: session.user.user_metadata?.role || 'employee',
+          role: getTrustedUserRole(session.user),
           department: session.user.user_metadata?.department,
           phone: session.user.user_metadata?.phone,
         };
@@ -82,7 +83,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           id: data.session.user.id,
           email: data.session.user.email!,
           name: data.session.user.user_metadata?.name || data.session.user.email!,
-          role: data.session.user.user_metadata?.role || 'employee',
+          role: getTrustedUserRole(data.session.user),
           department: data.session.user.user_metadata?.department,
           phone: data.session.user.user_metadata?.phone,
         };

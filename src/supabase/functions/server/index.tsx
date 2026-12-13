@@ -2,6 +2,7 @@ import { Hono } from 'npm:hono';
 import { cors } from 'npm:hono/cors';
 import { logger } from 'npm:hono/logger';
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { buildProfileMetadataPatch, buildSignupMetadata, getTrustedUserRole } from '../../../lib/auth-policy.mjs';
 
 const app = new Hono();
 
@@ -25,10 +26,10 @@ const getSupabaseClient = (accessToken?: string) => {
 // Auth Routes
 app.post('/make-server-092f7182/auth/signup', async (c) => {
   try {
-    const { email, password, name, role, department, phone } = await c.req.json();
+    const { email, password, name, department, phone } = await c.req.json();
 
-    if (!email || !password || !name || !role) {
-      return c.json({ error: 'Missing required fields: email, password, name, role' }, 400);
+    if (!email || !password || !name) {
+      return c.json({ error: 'Missing required fields: email, password, name' }, 400);
     }
 
     const supabase = createClient(
@@ -41,12 +42,7 @@ app.post('/make-server-092f7182/auth/signup', async (c) => {
       email,
       password,
       email_confirm: true, // Auto-confirm email since email server hasn't been configured
-      user_metadata: {
-        name,
-        role,
-        department,
-        phone
-      }
+      ...buildSignupMetadata({ name, department, phone })
     });
 
     if (authError) {
@@ -59,7 +55,7 @@ app.post('/make-server-092f7182/auth/signup', async (c) => {
         id: authData.user.id,
         email: authData.user.email,
         name,
-        role,
+        role: getTrustedUserRole(authData.user),
         department,
         phone
       }
@@ -95,7 +91,7 @@ app.get('/make-server-092f7182/services', async (c) => {
     const allServices = await getAllServicesFromKV(supabase);
 
     // Filter based on user role
-    const userRole = user.user_metadata?.role || 'employee';
+    const userRole = getTrustedUserRole(user);
     let filteredServices = allServices;
 
     if (userRole === 'employee') {
@@ -200,7 +196,7 @@ app.put('/make-server-092f7182/services/:id', async (c) => {
     }
 
     const existingService = kvData.value;
-    const userRole = user.user_metadata?.role || 'employee';
+    const userRole = getTrustedUserRole(user);
 
     // Check permissions
     if (userRole === 'employee' && existingService.createdBy !== user.id) {
@@ -261,7 +257,7 @@ app.delete('/make-server-092f7182/services/:id', async (c) => {
 
     if (kvData) {
       const existingService = kvData.value;
-      const userRole = user.user_metadata?.role || 'employee';
+      const userRole = getTrustedUserRole(user);
 
       if (userRole === 'employee' && existingService.createdBy !== user.id) {
         return c.json({ error: 'Forbidden - you can only delete your own requests' }, 403);
@@ -307,7 +303,7 @@ app.get('/make-server-092f7182/users', async (c) => {
     }
 
     // Only admin can list all users
-    const userRole = user.user_metadata?.role || 'employee';
+    const userRole = getTrustedUserRole(user);
     if (userRole !== 'admin') {
       return c.json({ error: 'Forbidden - admin access required' }, 403);
     }
@@ -324,7 +320,7 @@ app.get('/make-server-092f7182/users', async (c) => {
       id: u.id,
       email: u.email,
       name: u.user_metadata?.name || u.email,
-      role: u.user_metadata?.role || 'employee',
+      role: getTrustedUserRole(u),
       department: u.user_metadata?.department,
       phone: u.user_metadata?.phone
     }));
@@ -356,6 +352,10 @@ app.put('/make-server-092f7182/profile', async (c) => {
     }
 
     const updates = await c.req.json();
+    const profilePatch = buildProfileMetadataPatch(updates);
+    if (!profilePatch) {
+      return c.json({ error: 'Only name, department, and phone can be updated here' }, 400);
+    }
 
     // Update user metadata
     const { data, error: updateError } = await supabase.auth.admin.updateUserById(
@@ -363,7 +363,7 @@ app.put('/make-server-092f7182/profile', async (c) => {
       {
         user_metadata: {
           ...user.user_metadata,
-          ...updates
+          ...profilePatch
         }
       }
     );
@@ -378,7 +378,7 @@ app.put('/make-server-092f7182/profile', async (c) => {
         id: data.user.id,
         email: data.user.email,
         name: data.user.user_metadata?.name,
-        role: data.user.user_metadata?.role,
+        role: getTrustedUserRole(data.user),
         department: data.user.user_metadata?.department,
         phone: data.user.user_metadata?.phone
       }

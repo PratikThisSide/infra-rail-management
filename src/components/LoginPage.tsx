@@ -7,7 +7,6 @@ import { Label } from './ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Alert, AlertDescription } from './ui/alert';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { Train, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner@2.0.3';
 
@@ -22,7 +21,6 @@ export function LoginPage() {
   const [signupEmail, setSignupEmail] = useState('');
   const [signupPassword, setSignupPassword] = useState('');
   const [signupName, setSignupName] = useState('');
-  const [signupRole, setSignupRole] = useState<'admin' | 'technician' | 'employee'>('employee');
   const [signupDepartment, setSignupDepartment] = useState('');
   const [signupPhone, setSignupPhone] = useState('');
   const [signupError, setSignupError] = useState('');
@@ -60,7 +58,6 @@ export function LoginPage() {
       signupEmail,
       signupPassword,
       signupName,
-      signupRole,
       signupDepartment,
       signupPhone
     );
@@ -172,19 +169,6 @@ export function LoginPage() {
                     onChange={(e) => setSignupPassword(e.target.value)}
                     disabled={isLoading}
                   />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="signup-role">Role *</Label>
-                  <Select value={signupRole} onValueChange={(value: any) => setSignupRole(value)} disabled={isLoading}>
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="employee">Employee</SelectItem>
-                      <SelectItem value="technician">Technician</SelectItem>
-                      <SelectItem value="admin">Admin</SelectItem>
-                    </SelectContent>
-                  </Select>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="signup-department">Department</Label>
